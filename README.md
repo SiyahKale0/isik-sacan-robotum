@@ -6,7 +6,8 @@ Derleme adımı yoktur. `index.html` dosyasını bir web sunucusundan açmak yet
 
 - `js/cizim.js`: robot, hayvan ve eşya çizimleri (SVG)
 - `js/cekirdek.js`: kayıt, ses ve sahne
-- `js/oyunlar1.js`, `js/oyunlar2.js`: sekiz oyun
+- `js/oyunlar1.js`, `js/oyunlar2.js`: ilk yedi oyun
+- `js/trafik.js`: sekizinci oyun, trafikteki robot arabası
 - `js/ana.js`: sınıf, kasaba, ödül ve öğretmen ekranları
 - `ses/`: robotun replikleri
 

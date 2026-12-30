@@ -1,4 +1,4 @@
-/* Oyunlar 2: Deniz feneri, Yıldız tepesi, Bukalemun, Robot arabası */
+/* Oyunlar 2: Deniz feneri, Yıldız tepesi, Bukalemun */
 
 /* ===== 5. Deniz feneri: ışığı say, kayığı çağır ===== */
 const SAYI = ['', 'bir', 'iki', 'uc', 'dort', 'bes'];
@@ -140,66 +140,5 @@ OYUNLAR.buka = {
       st.bas(buka, () => { Ses.pop(); st.git(buka, { s: bs * 1.04 }, 110).then(() => st.git(buka, { s: bs }, 140)); });
       st.ipucu(() => { const k = bit.findIndex(b => (durum & b) !== (hedef & b)); return k < 0 ? null : { x: lx[k], y: ly + 12 }; }, sev > 3 ? 11000 : 6000);
     });
-  }
-};
-
-/* ===== 8. Robot arabası: yeşilde bas, kırmızıda bırak ===== */
-OYUNLAR.araba = {
-  ad: 'Robot arabası', ne: 'Yeşilde gider, kırmızıda durur', giris: 'araba_giris', turSay: () => 2,
-  async tur(st, o) {
-    const { W, H, ust, yatay } = st, { rng, sev, i, c } = o, n = [2, 2, 3, 3, 4, 4][sev - 1], ara = 1150, L = 520 + n * ara + 620, dar = W < 760, vmax = [250, 270, 300, 330, 360, 390][sev - 1] * (dar ? .8 : 1);
-    const du = Math.min(175, H * .22), yy = H - du - 118, yol = 118, cs = dar ? .88 : 1.18, cx = dar ? 122 : Math.max(150, W * .24), gorus = W - cx - 118 * cs - 34; /* ışık ekrana girmeden değişmesin */
-    st.ekle(`<rect width="${W}" height="${H}" fill="url(#gGok)"/>${gokYildizlari(W, yy * .8, 70, rng)}<g transform="translate(${W * .8} ${ust + 50})"><circle r="70" fill="#fff3cf" opacity=".1"/><circle r="36" fill="#fff3cf"/><circle cx="-10" cy="-7" r="7" fill="#ecdca6"/></g>`);
-    const uzak = st.ekle(`<g><path d="M-100 ${H}V${yy - 90}${[...Array(Math.ceil((L * .25 + W) / 300) + 1)].map((_, k) => `q75 ${-60 - (k * 37 % 50)} 150 0t150 0`).join('')}V${H}z" fill="#1a5a5c"/></g>`);
-    const dun = st.ekle('<g></g>'), D = h => st.ekle(h, dun);
-    D(`<path d="M-200 ${yy - 28}H${L + W}V${H}H-200z" fill="#2a7d62"/>`);
-    for (let x = -60; x < L + W; x += 150 + rng() * 130) { const t = rng(); D(t < .4 ? cam(x, yy - 18, .95 + rng() * .5, rng.sec(['#1f6b5a', '#27806a'])) : t < .75 ? agac(x, yy - 16, .85 + rng() * .35, rng.sec(['#2f8f62', '#3a9f6d'])) : cali(x, yy - 14, .9, '#339468')); }
-    D(`<rect x="-200" y="${yy}" width="${L + W + 200}" height="${yol}" fill="#3c4c52"/><rect x="-200" y="${yy}" width="${L + W + 200}" height="7" fill="#e6d8b8"/><rect x="-200" y="${yy + yol - 9}" width="${L + W + 200}" height="9" fill="#cdbd98"/><path d="M-200 ${yy + yol / 2 + 4}H${L + W}" stroke="#fbf1da" stroke-width="6" stroke-dasharray="44 34"/>`);
-    const adlar = rng.kar(['ordek', 'kirpi', 'kedi', 'tavsan', 'kurbaga', 'kopek', 'baykus']);
-    /* ışıklar: bazıları yeşil kalır, dikkat ister */
-    const isik = [...Array(n)].map((_, k) => { const x = 520 + (k + 1) * ara - 260, dur = sev < 3 || k === 0 || rng() < .68, t = adlar[(k + i * 2) % adlar.length], grup = t === 'ordek' ? 3 : rng.tam(1, 2);
-      D(`<g>${[0, 1, 2, 3, 4].map(q => `<rect x="${x + 48}" y="${yy + 9 + q * 21}" width="92" height="12" fill="#fbf1da"/>`).join('')}<rect x="${x + 22}" y="${yy + 8}" width="8" height="${yol - 18}" fill="#fbf1da"/></g>`);
-      const g = D(`<g transform="translate(${x + 30} ${yy - 4})"><rect x="-6" y="-150" width="12" height="152" fill="#22363b"/><rect x="-34" y="-296" width="68" height="160" rx="24" fill="#16282d"/><rect x="-34" y="-296" width="54" height="160" rx="24" fill="#22363b"/>${[['#f04a3c', -262], ['#ffc933', -216], ['#3fbf6b', -170]].map(([r, y], q) => `<circle class="ih ih${q}" cy="${y}" r="52" fill="${r}" opacity="0"/><circle class="il il${q}" cy="${y}" r="19" fill="${ton(r, -.68)}" data-r="${r}"/>`).join('')}</g>`);
-      const h = [...Array(grup)].map((_, q) => { const e = D('<g>' + hayvan(t, 0, 0, t === 'ordek' ? (q ? .5 : .72) : .74) + '</g>'); st.koy(e, x + 94 + (q % 2 ? 16 : -12), yy - 52 - q * 34); return e; });
-      return { x, dur, t, g, h, faz: 'yesil', zam: 0 }; });
-    const yakIsik = (s, k) => { [0, 1, 2].forEach(q => { const l = s.g.querySelector('.il' + q); l.setAttribute('fill', q === k ? l.dataset.r : ton(l.dataset.r, -.68)); s.g.querySelector('.ih' + q).setAttribute('opacity', q === k ? .32 : 0); }); }; isik.forEach(s => yakIsik(s, 2));
-    /* toplanacak ampuller */
-    const amp = []; for (let x = 620; x < L - 620; x += 190) if (!isik.some(s => Math.abs(s.x + 60 - x) < 150)) { const g = D(`<g>${ampul(0, 0, .52, true)}</g>`); st.koy(g, x, yy + 22 + (amp.length % 2) * 14); amp.push({ x, g }); }
-    /* ev */
-    const ex = L - 120; D(`<g transform="translate(${ex} ${yy - 6})"><rect x="0" y="-190" width="270" height="190" fill="#e9cf9b"/><path d="M190-190h80V0h-80z" fill="#cfae72"/><path d="M-34-184L135-310l169 126z" fill="#d9513b"/><path d="M135-310l169 126H196z" fill="#b23b2b"/><path class="evCam" d="M30 0v-104a14 14 0 0 1 14-14h104a14 14 0 0 1 14 14V0z" fill="#123f45"/><rect class="evCam" x="194" y="-140" width="52" height="54" rx="6" fill="#123f45"/><path d="M220-140v54M194-113h52" stroke="#b9843f" stroke-width="5"/></g>`);
-    /* araba */
-    const ax = st.ekle(`<g><g class="far" opacity=".9"><path d="M74 -2L${Math.min(420, W * .55)} -62V46L74 14z" fill="url(#gHuzme)"/></g><ellipse cx="0" cy="40" rx="104" ry="10" fill="#06252a" opacity=".45"/><g class="govde"><g transform="translate(-8 -14)">${st.robot(c, 0, 34, 150)}</g><path d="M-96 28V-2q2-16 24-18h34l10 26h38l14-26h26q36 4 42 26 6 8 4 22z" fill="${GOVDE[(c.g.renk + 3) % 7]}"/><path d="M46-20h4q36 4 42 26 6 8 4 22H52q14-24-6-48z" fill="${ton(GOVDE[(c.g.renk + 3) % 7], -.2)}"/><path d="M-96 14H97v14H-96z" fill="${ton(GOVDE[(c.g.renk + 3) % 7], -.35)}"/><circle cx="80" cy="4" r="10" fill="#fff6d6"/><circle cx="-90" cy="2" r="7" fill="#f04a3c" class="stop"/><path d="M26-18l14-22" stroke="#22363b" stroke-width="6" stroke-linecap="round"/></g>${[-54, 54].map(x => `<g transform="translate(${x} 28)"><g class="teker"><circle r="23" fill="#1c2b30"/><circle r="12" fill="#cfdde1"/><path d="M-12 0H12M0-12V12" stroke="#7d929a" stroke-width="4"/></g></g>`).join('')}</g>`); st.koy(ax, cx, yy + 48, cs);
-    st.ekle(`<rect y="${yy + yol}" width="${W}" height="${H}" fill="#1f6a57"/><path d="M0 ${yy + yol}h${W}v12H0z" fill="#2f8a6c"/>`);
-    /* gaz düğmesi */
-    const br = du * .42, dx = yatay ? W * .5 : W / 2, dy = H - du * .5, dug = st.ekle(`<g class="dugme" transform="translate(${dx} ${dy})"><ellipse cy="${br * .16}" rx="${br * 1.5}" ry="${br * 1.02}" fill="#04252b"/><g class="ust"><rect x="${-br * 1.42}" y="${-br}" width="${br * 2.84}" height="${br * 1.94}" rx="${br * .9}" fill="#1f7d42" class="dalt"/><rect x="${-br * 1.42}" y="${-br * 1.08}" width="${br * 2.84}" height="${br * 1.84}" rx="${br * .9}" fill="#3fbf6b" class="dust"/><path d="M${-br * .5} ${-br * .62}l${br * .5} ${br * .46}-${br * .5} ${br * .46}M${br * .12} ${-br * .62}l${br * .5} ${br * .46}-${br * .5} ${br * .46}" fill="none" stroke="#fff" stroke-width="${br * .2}" stroke-linecap="round" stroke-linejoin="round" class="ok"/></g></g>`);
-    st.bas(ax, () => Ses.dut());
-    let x = 0, v = 0, gaz = false, bitti = false, konus = 0, fren = 0; const tek = st.hepsi('.teker'), dust = dug.querySelector('.dust'), dalt = dug.querySelector('.dalt');
-    const birak = () => { gaz = false; dug.classList.remove('bas'); }; st.bas(dug, e => { gaz = true; dug.classList.add('bas'); try { dug.setPointerCapture(e.pointerId); } catch (_) { } Ses.nota(110, .25, { tip: 'sawtooth', v: .05, kay: 170 }); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => dug.addEventListener(k, birak)); addEventListener('blur', birak);
-    const renkDug = kir => { dust.setAttribute('fill', kir ? '#f04a3c' : '#3fbf6b'); dalt.setAttribute('fill', kir ? '#a62c20' : '#1f7d42'); };
-    st.ipucu(() => { const s = isik.find(s => s.faz === 'kirmizi'); return s || bitti || gaz ? null : { x: dx, y: dy }; }, 3800);
-    await new Promise(coz => st.tik((dt, t) => {
-      if (bitti) return; const arx = x + cx, on = arx + 118 * cs;
-      let engel = Infinity, kirmizi = false;
-      for (const s of isik) {
-        const d = s.x + 18 - on; if (s.faz === 'yesil' && s.dur && !s.gecti && d < Math.min(sev < 2 ? 620 : 520, gorus) && d > -10) { s.faz = 'sari'; s.zam = 0; yakIsik(s, 1); Ses.nota(587, .2, { v: .12 }); }
-        if (s.faz === 'sari') { s.zam += dt; if (s.zam > (dar ? .7 : sev < 3 ? 1 : .85)) { s.faz = 'kirmizi'; s.zam = 0; s.basili = 0; yakIsik(s, 0); Ses.nota(392, .35, { v: .16 }); if (t - konus > 2) { st.soyle('araba_kirmizi'); konus = t; } } }
-        if (s.faz === 'kirmizi') {
-          kirmizi = true; if (d > -30) engel = Math.min(engel, d); s.zam += dt; if (gaz && s.zam > .9) s.basili += dt;
-          if ((v < 25 || s.zam > 2.2) && !s.yuru) { s.yuru = 1e-6; }
-          if (s.yuru) { s.yuru += dt; s.h.forEach((e, q) => { const f = kis((s.yuru - q * .42) / 2.7, 0, 1); if (f > 0) { st.koy(e, e._t.x, yy - 52 - q * 34 * (1 - f) + f * (yol + 54 + q * 6), 1 + f * .22, 0); e.firstChild.firstChild.style.transform = `translateY(${-Math.abs(Math.sin(s.yuru * 9 + q)) * 9}px)`; } }); if (Math.floor(s.yuru * 2.4) !== s.ses) { s.ses = Math.floor(s.yuru * 2.4); Ses.nota(700 + (s.ses % 2) * 120, .08, { v: .08 }); }
-            if (s.yuru > 2.8 + s.h.length * .42) { s.faz = 'yesil'; s.gecti = true; yakIsik(s, 2); Ses.nota(784, .3, { v: .16 }); st.soyle('araba_yesil'); if (s.basili > 1.2) st.hata(); } }
-        }
-      }
-      renkDug(kirmizi && engel < 900);
-      let hedefV = gaz ? vmax : 0; if (engel < 210) hedefV = Math.min(hedefV, Math.max(0, engel - 6) * 1.7); if (engel < 8) hedefV = 0;
-      v += kis(hedefV - v, -760 * dt, 270 * dt); if (engel < 3) v = 0; x += v * dt; if (v > 60 && engel < 90 && t - fren > 3) { fren = t; Ses.hisirti(.3, { f: 1800, v: .07 }); }
-      dun.setAttribute('transform', `translate(${-x} 0)`); uzak.setAttribute('transform', `translate(${-x * .25} 0)`); tek.forEach(e => e.setAttribute('transform', `rotate(${x * 2.1})`)); ax.querySelector('.govde').setAttribute('transform', `translate(0 ${Math.sin(x * .06) * Math.min(2.4, v / 90)}) rotate(${kis((hedefV - v) * -.008, -2, 2)})`);
-      for (const a of amp) if (!a.al && Math.abs(a.x - arx - 60) < 46) { a.al = 1; Ses.nota(880, .22, { v: .12 }); Ses.nota(1320, .3, { v: .08, ara: .06 }); const g = a.g; st.git(g, { y: yy - 170, s: 1.3 }, 420).then(() => g.remove()); }
-      if (x > ex - cx - 116 * cs * .4 - 60) {
-        bitti = true; birak(); st.ipucu(() => null, 1e9); st.git(ax, { x: ax._t.x + 60 }, 700); st.hepsi('.evCam').forEach(e => { e.style.fill = '#ffd66b'; }); Ses.senlik(); st.soyle('araba_son'); st.kivilcim(cx + 120, yy - 160, 22); setTimeout(() => { if (st.canli) coz(); }, 2600);
-      }
-    }));
-    removeEventListener('blur', birak);
   }
 };
