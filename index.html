@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Işık Saçan Robotum (elevenlabs.io)</title>
+<meta name="description" content="3-6 yaş için Türkçe ve sesli ışık oyunları. Her çocuk kendi robotunu yapar, sekiz oyunla robotunun ışıklarını yakar.">
+<meta property="og:title" content="Işık Saçan Robotum (elevenlabs.io)">
+<meta property="og:description" content="Robotunu yap, sekiz oyunla ışıklarını yak. 3-6 yaş için sesli ışık ve devre oyunları.">
+<meta property="og:url" content="https://siyahkale0.github.io/isik-sacan-robotum/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://siyahkale0.github.io/isik-sacan-robotum/kapak.png">
+<meta name="theme-color" content="#07323a">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Robotum">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<main class="ekran acik" id="sinif">
+  <svg class="fon"></svg>
+  <header><h1>Işık Saçan Robotum</h1><p>Robotuna dokun, ışıklarını yak</p></header>
+  <div id="robotlar"></div>
+  <div class="kose"><span id="kilitNot">Öğretmen için basılı tut</span><button class="yuvarlak" id="kilit" aria-label="Öğretmen bölümü, basılı tut"></button></div>
+</main>
+
+<section class="ekran" id="atolye">
+  <svg class="fon"></svg>
+  <div class="cubuk"><button class="yuvarlak" id="yapGeri" aria-label="Geri"></button><div class="yaslar" id="yapYas" role="group" aria-label="Yaş"></div></div>
+  <div id="yapRobot"></div>
+  <div id="boyalar" style="position:relative"></div>
+  <button class="buyuk" id="yapTamam" style="position:relative">Hazırım</button>
+</section>
+
+<section class="ekran" id="kasaba">
+  <svg class="fon"></svg>
+  <div class="icerik"></div>
+  <div class="cubuk"><button class="yuvarlak" id="kasabaGeri" aria-label="Sınıfa dön"></button></div>
+</section>
+
+<section class="ekran" id="oyun">
+  <div id="sahne"></div>
+  <div class="cubuk"><button class="yuvarlak" id="oyunEv" aria-label="Oyundan çık"></button><div id="turlar" aria-hidden="true"></div><button id="yuz" aria-label="Robot bir daha anlatsın"></button></div>
+</section>
+
+<section class="ekran" id="uyandir"></section>
+<section class="ekran" id="odul"></section>
+
+<section class="ekran" id="ogretmen">
+  <div class="ic_">
+    <div class="bas_"><button class="yuvarlak" id="ogKapat" aria-label="Sınıfa dön"></button><h2>Öğretmen bölümü</h2></div>
+    <div class="eylem"><button class="dugme_ ana" id="ogDagit">Her çocuğa farklı oyun dağıt</button><button class="dugme_" id="ogKasaba">Herkese bütün oyunları aç</button><button class="dugme_" id="ogEkle">Çocuk ekle</button><button class="dugme_" id="ogSes">Ses açık</button></div>
+    <div id="ogListe"></div>
+    <h3>Oyunlara göz at</h3>
+    <div class="oyunlar_" id="ogOyun"></div>
+    <h3>Bilmeniz gerekenler</h3>
+    <p class="not">Oyunlar çocuğun yaşından başlar. Çocuk kolay geçerse zorlaşır, takılırsa kolaylaşır. Yan yana oturan iki çocuk aynı oyunda farklı bulmaca görür.</p>
+    <p class="not">Çocuğun bağlantısını tablete gönderirseniz doğrudan kendi robotu açılır. Bağlantıda çocuğun adı geçmez.</p>
+    <p class="not">Adlar ve yanan ışıklar yalnızca bu cihazın tarayıcısında durur, hiçbir yere gönderilmez. Tarayıcı verisi silinirse onlar da silinir.</p>
+    <p class="not">Ses gelmiyorsa tabletin sesini ve sessiz modunu kontrol edin.</p>
+    <p class="not">Tablette tam ekran oynamak için tarayıcı menüsünden Ana Ekrana Ekle deyin.</p>
+    <p class="not">Robotun sesi elevenlabs.io ile üretildi. Ticari kullanım için uygun değildir.</p>
+    <p class="not">Eşyaları gerçekte denerken metalleri yalnız devredeki boşluğa değdirin; pilin iki ucuna ve prize asla değdirmeyin.</p>
+  </div>
+</section>
+<div id="balon" role="status"></div>
+
+<script src="js/sozler.js"></script>
+<script src="js/cizim.js"></script>
+<script src="js/cekirdek.js"></script>
+<script src="js/oyunlar1.js"></script>
+<script src="js/oyunlar2.js"></script>
+<script src="js/ana.js"></script>
+</body>
+</html>
